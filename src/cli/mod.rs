@@ -2,12 +2,16 @@ use anyhow::{bail, Context, Result};
 use clap::{Args as ClapArgs, Parser, Subcommand, ValueEnum};
 use std::path::PathBuf;
 
+use crate::report_format::ReportFormat;
 use crate::{engine, output, storage};
 
 #[derive(Debug, Parser)]
 #[command(name="loglens", version, about="MAKIBA LogLens — local-first log intelligence", long_about=None)]
 #[command(arg_required_else_help = false)]
-pub struct Args { #[command(subcommand)] pub command: Option<Command> }
+pub struct Args {
+    #[command(subcommand)]
+    pub command: Option<Command>,
+}
 
 #[derive(Debug, Subcommand)]
 pub enum Command {
@@ -50,26 +54,50 @@ pub struct InputArgs {
 }
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
-pub enum SeverityArg { Trace, Debug, Info, Notice, Warning, Error, Critical }
-impl SeverityArg { pub fn rank(self) -> u8 { match self { Self::Trace=>0,Self::Debug=>1,Self::Info=>2,Self::Notice=>3,Self::Warning=>4,Self::Error=>5,Self::Critical=>6 } } }
+pub enum SeverityArg {
+    Trace,
+    Debug,
+    Info,
+    Notice,
+    Warning,
+    Error,
+    Critical,
+}
+impl SeverityArg {
+    pub fn rank(self) -> u8 {
+        match self {
+            Self::Trace => 0,
+            Self::Debug => 1,
+            Self::Info => 2,
+            Self::Notice => 3,
+            Self::Warning => 4,
+            Self::Error => 5,
+            Self::Critical => 6,
+        }
+    }
+}
 
 #[derive(Debug, ClapArgs)]
 pub struct SearchArgs {
     pub input: PathBuf,
     pub query: String,
-    #[arg(long)] pub regex: bool,
-    #[arg(long, default_value_t=100)] pub limit: usize,
+    #[arg(long)]
+    pub regex: bool,
+    #[arg(long, default_value_t = 100)]
+    pub limit: usize,
 }
 #[derive(Debug, ClapArgs)]
 pub struct ReportArgs {
     pub input: PathBuf,
-    #[arg(long, value_enum, default_value="json")] pub format: ReportFormat,
-    #[arg(short, long)] pub output: PathBuf,
+    #[arg(long, value_enum, default_value = "json")]
+    pub format: ReportFormat,
+    #[arg(short, long)]
+    pub output: PathBuf,
 }
-#[derive(Debug, Clone, ValueEnum)]
-pub enum ReportFormat { Json, Csv, Html }
 #[derive(Debug, ClapArgs)]
-pub struct InspectArgs { pub input: PathBuf }
+pub struct InspectArgs {
+    pub input: PathBuf,
+}
 
 pub fn print_banner() {
     println!("\n  MAKIBA / LOGLENS\n  Log Intelligence & Incident Investigation\n");

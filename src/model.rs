@@ -3,20 +3,41 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
-pub enum Severity { Trace, Debug, Info, Notice, Warning, Error, Critical, Unknown }
+pub enum Severity {
+    Trace,
+    Debug,
+    Info,
+    Notice,
+    Warning,
+    Error,
+    Critical,
+    Unknown,
+}
 
 impl Severity {
     pub fn parse(value: &str) -> Self {
         match value.to_ascii_lowercase().as_str() {
-            "trace" => Self::Trace, "debug" => Self::Debug, "info" | "information" => Self::Info,
-            "notice" => Self::Notice, "warn" | "warning" => Self::Warning,
-            "error" | "err" => Self::Error, "critical" | "crit" | "fatal" => Self::Critical,
+            "trace" => Self::Trace,
+            "debug" => Self::Debug,
+            "info" | "information" => Self::Info,
+            "notice" => Self::Notice,
+            "warn" | "warning" => Self::Warning,
+            "error" | "err" => Self::Error,
+            "critical" | "crit" | "fatal" => Self::Critical,
             _ => Self::Unknown,
         }
     }
     pub fn rank(&self) -> u8 {
-        match self { Self::Trace => 0, Self::Debug => 1, Self::Info => 2, Self::Notice => 3,
-            Self::Warning => 4, Self::Error => 5, Self::Critical => 6, Self::Unknown => 7 }
+        match self {
+            Self::Trace => 0,
+            Self::Debug => 1,
+            Self::Info => 2,
+            Self::Notice => 3,
+            Self::Warning => 4,
+            Self::Error => 5,
+            Self::Critical => 6,
+            Self::Unknown => 7,
+        }
     }
 }
 
