@@ -1,0 +1,4 @@
+{"timestamp":"2026-12-27T09:00:00Z","level":"info","host":"web-01","process":"sshd","message":"SSH service started"}
+{"timestamp":"2026-12-27T09:02:11Z","level":"warning","host":"web-01","process":"sshd","message":"Failed password for invalid user guest from 192.0.2.40"}
+{"timestamp":"2026-12-27T09:02:19Z","level":"warning","host":"web-01","process":"sshd","message":"Failed password for invalid user admin from 192.0.2.40"}
+{"timestamp":"2026-12-27T09:03:00Z","level":"error","host":"web-01","process":"nginx","message":"upstream connection error"}
